@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#fff3d4">
+<title>戳戳小橘 · 3D 不倒翁</title>
+<meta name="description" content="戳戳小橘 · 摸摸头，听听小橘想对指挥官说什么。日语语音素材：音枝優日 / 効果音ラボ。">
+<link rel="icon" href="data:,">
+<style>
+:root {font-family: ui-rounded,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#66391f;--brown:#683819;--paper:#fffbee;--ink:#703b1e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+body{margin:0;overscroll-behavior:none;background:#fff2d6;overflow:hidden}
+main{position:relative;width:100vw;height:100vh;height:100dvh;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;align-items:center;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);background:linear-gradient(179deg,#ffedc5 0%,#fff5dc 40%,#ffedcb 80%,#ffe4b2)}
+main:before,main:after{position:absolute;content:"";inset:-25%;pointer-events:none;z-index:-3}
+main:before{--step:clamp(48px,8.5vmin,82px);background-image:linear-gradient(to right,#fffefa66 50%,transparent 50%),linear-gradient(to top,#fffefa66 50%,transparent 50%);background-size:var(--step) var(--step);transform:rotate(-8deg);opacity:.69}
+main:after{background:radial-gradient(ellipse 42% 38% at 50% 49%,#fffcee 0%,#fffae7da 37%,#fff9e449 69%,transparent 100%);z-index:-2}
+button{position:relative;cursor:pointer;color:inherit;font:inherit;border:0;background:none;display:inline-flex;align-items:center;justify-content:center;padding:0;touch-action:manipulation;transition:transform .14s,box-shadow .16s;flex:none}
+button:focus-visible,#stage:focus-visible{outline:3px solid #ff9736;outline-offset:6px}
+header{display:flex;align-items:center;justify-content:space-between;width:min(89%,600px);padding-top:clamp(11px,4.3dvh,48px);z-index:5}
+.circle{width:clamp(44px,6.2vmin,54px);aspect-ratio:1;border-radius:100%;background:#fffaf0;border:2.5px solid var(--ink);box-shadow:0 3px 0 #864823,inset 0 -4px 0 #ffebc5,0 6px 6px #b5681b20}
+.circle svg{width:54%;height:auto;fill:none;stroke:var(--ink);stroke-width:2.45;stroke-linecap:round;stroke-linejoin:round}
+#sound .mute,#sound[aria-pressed=false] .on{display:none}
+#sound[aria-pressed=false] .mute{display:block}
+#reset.spinning svg{animation:reset .5s ease}
+@keyframes reset{to{transform:rotate(-360deg)}}
+h1{margin:0;width:min(58%,36dvh,328px);line-height:0;transform:rotate(-3deg);filter:drop-shadow(0 3px 0 #efb46b) drop-shadow(0 4px 3px #d6943229)}
+h1 svg{overflow:visible;width:100%;height:auto}
+#stage{flex:1;min-height:0;position:relative;width:100%;touch-action:none;display:grid;place-items:center;outline-offset:-6px!important}
+#world{position:absolute;width:var(--size);height:var(--size);pointer-events:none;top:51%;left:50%;transform:translate(-50%,-50%);isolation:isolate}
+#scene,#poster{position:absolute;width:150%;height:150%;left:-25%;top:-25%;z-index:2;pointer-events:none}
+#poster{z-index:1}
+#shadow{position:absolute;z-index:0;bottom:-12.5%;width:120%;height:35%;left:-10%;background:radial-gradient(ellipse closest-side,#97411775,#c7632052 47%,#d87e291e 72%,transparent);transform-origin:center;will-change:transform}
+#shadow:after{content:"";position:absolute;left:10%;top:27%;width:80%;height:62%;background:radial-gradient(ellipse closest-side,#823510af,#a03d084f 50%,transparent 88%)}
+#shine{position:absolute;inset:-14%;width:128%;height:128%;overflow:visible;z-index:-1}
+.twinkle{animation:twinkle 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center;will-change:transform}
+.twinkle:nth-child(even){animation-delay:-2.3s}
+@keyframes twinkle{0%,100%{transform:scale(.91) rotate(-5deg)}50%{transform:scale(1.09) rotate(5deg)}}
+#motion{position:absolute;inset:-10%;width:120%;height:120%;overflow:visible;z-index:1;filter:drop-shadow(0 2px 0 #fffaf1)}
+#load{position:absolute;top:45%;width:100%;text-align:center;line-height:1.75;color:#9a643c;font-size:15px;font-weight:600;letter-spacing:1px}
+#stage.ready #load,#stage.ready #poster{display:none}
+#load{top:89%;width:max-content;left:50%;transform:translateX(-50%);z-index:3;font-size:12px;padding:3px 13px;background:#fff9eede;border-radius:20px}
+footer{display:flex;flex-direction:column;align-items:center;z-index:3;gap:clamp(18px,4.4dvh,46px);padding:0 0 clamp(20px,6.6dvh,72px);width:min(89%,445px)}
+.hint{font-weight:600;color:#94633c;display:flex;align-items:center;justify-content:center;font-size:clamp(13px,1.9vmin,16px);letter-spacing:.045em;line-height:1.4;gap:.45em;white-space:nowrap;position:relative}
+.hint svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:1.48em;height:1.48em}
+.hint i{width:4px;height:4px;background:#d59a61;border-radius:50%;margin:0 .61em}
+.guide{position:relative;display:grid;place-items:center;pointer-events:none}
+.guide.speaking .hint{visibility:hidden}
+#line{visibility:hidden;position:absolute;display:flex;align-items:center;width:max-content;max-width:89vw;gap:.6em;line-height:1.35;padding:.44em 1.1em;background:#fffdf5;border:2px solid #824422;border-radius:24px;color:#69381c;font-size:clamp(15px,2.1vmin,19px);font-weight:750;box-shadow:0 3px #f4bc78,0 5px 10px #a3541421}
+#line:before{content:"";width:1em;height:1.15em;flex:none;background:linear-gradient(#ff7821 0 0) 0 center/20% 39%,linear-gradient(#ff7821 0 0) 40% center/20% 100%,linear-gradient(#ff7821 0 0) 80% center/20% 66%;background-repeat:no-repeat}
+#line:after{content:"";position:absolute;width:10px;height:10px;left:calc(50% - 6px);top:-7px;transform:rotate(45deg);background:#fffdf5;border:solid #824422;border-width:2px 0 0 2px}
+.speaking #line{visibility:visible}
+@media(prefers-reduced-motion:no-preference){.speaking #line{animation:answer .18s ease-out}@keyframes answer{from{transform:translateY(4px) scale(.93);opacity:0}}}
+@media(max-height:525px) and (orientation:landscape){.guide{position:fixed;left:13%;top:57%}#line{max-width:24vw;padding:.42em .76em;font-size:clamp(12px,1.9vw,15px);border-radius:16px;text-align:center}#line:before{display:none}#line:after{top:calc(50% - 6px);left:auto;right:-7px;transform:rotate(135deg)}}
+.bar{display:flex;align-items:stretch;justify-content:center;width:100%;height:clamp(54px,7.65dvh,70px);gap:clamp(12px,4.4vmin,28px)}
+.meter,#shake{display:flex;align-items:center;justify-content:center;border-radius:50px;border:2.8px solid var(--ink);box-shadow:0 4px 0 #80401a,inset 0 -5px 0 #ffebc3,0 8px 8px #ba751421}
+.meter{flex:1;min-width:0;background:var(--paper);font-size:clamp(16px,2.25vmin,20px);font-weight:800;white-space:nowrap;gap:.53em;letter-spacing:.02em}
+#count{display:inline-block;font:900 clamp(29px,4.5vmin,38px)/1 'Arial Rounded MT Bold','Liberation Sans',Arial,sans-serif;color:#f56b19;font-variant-numeric:tabular-nums;-webkit-text-stroke:.035em;letter-spacing:.01em;min-width:.75em;text-align:center;transform-origin:center 75%}
+#shake{flex:1;white-space:nowrap;color:#fffefa;text-shadow:0 2px #c34a0d;font-size:clamp(20px,2.9vmin,24px);letter-spacing:.05em;font-weight:900;gap:9px;background:linear-gradient(170deg,#ff992d,#fc6913);box-shadow:0 4px 0 #783818,inset 0 -5px 0 #e8540e,inset 0 4px 0 #ffb84e,0 8px 8px #d588232c}
+#shake svg{stroke:currentColor;fill:none;stroke-linejoin:round;stroke-linecap:round;stroke-width:2.6;width:1.55em;filter:drop-shadow(0 2px 0 #d85712)}
+#shake.wiggling svg{animation:shake .34s infinite ease-in-out}
+@keyframes shake{0%,100%{transform:rotate(22deg)}50%{transform:rotate(-22deg)}}
+@media (hover:hover){button:hover{transform:translateY(-2px) scale(1.035)}}
+button:active,#shake:active{transform:translateY(3px) scale(.98);box-shadow:0 1px 0 var(--ink),inset 0 -2px 0 #ce621229}
+#effects{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.pop{position:absolute;font:bold clamp(28px,6vmin,50px)/1 system-ui,sans-serif;color:#ff761e;-webkit-text-stroke:.17em white;paint-order:stroke;filter:drop-shadow(0 3px 0 #983e1999)}
+.burst{position:absolute;width:15px;height:15px;filter:drop-shadow(0 1px 0 #ac540c44)}
+@media (max-width:480px) and (min-height:745px){header{padding-top:6.5dvh}footer{gap:5.7dvh;padding-bottom:8dvh}h1{width:60%}}
+@media (max-height:640px){header{padding-top:2.3dvh}footer{gap:2.6dvh;padding-bottom:4dvh}h1{width:min(47%,32dvh)}.bar{height:50px}.circle{width:41px}}
+@media (max-height:525px) and (orientation:landscape){header{position:absolute;top:3%;left:3%;width:94%;padding:0}h1{position:absolute;top:16%;left:8%;width:24%}footer{position:absolute;bottom:7%;right:3.5%;width:24%;gap:16px;padding:0}.bar{height:auto;display:grid;gap:15px}.bar>*{height:46px;width:clamp(122px,22vw,160px)}.hint{display:none}#stage{width:100%}#world{left:47%}}
+@media(max-height:525px) and (orientation:landscape){h1{left:0;top:66px;width:21%}}
+@media(prefers-reduced-motion:reduce){.twinkle{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <button id="sound" class="circle" aria-label="语音与音效" title="开关语音和音效 · 静音时保留字幕" aria-pressed="true"><svg viewBox="0 0 26 26" aria-hidden="true"><path fill="#ffb751" d="M3 9.5h4L13 4v18l-6-5.5H3z"/><path class="on" d="M17 9a6 6 0 0 1 0 8m3.3-11.4a11 11 0 0 1 0 14.8"/><path class="mute" d="m17 10 6 6m0-6-6 6"/></svg></button>
+  <h1 aria-label="戳戳小橘"><svg viewBox="0 0 356 106" role="img" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <defs>
+      <path id="poke" d="M4 5L21 5 20 30 14 29M6 13l4 2 M5 26l7-3 M29 5L45 5 44 30 38 29 M29 13l5 2 M29 26l6-3 M14 37 4 53M11 45 11 77M13 44 44 44M29 36 31 43M30 46 30 73M12 54 42 54M12 64 42 64M12 74 44 74 M50 23 77 19M55 3Q55 48 68 70Q74 81 77 65 M74 33Q66 55 48 69 M67 5 72 9"/>
+      <path id="small" d="M36 5 36 64 Q36 72 22 69 M11 26Q8 42 0 53 M58 25Q68 39 71 52"/>
+      <path id="tang" d="M16 4 16 77M3 23 31 22M14 25Q10 40 1 52M19 32 28 41 M36 5 70 5 55 17 M44 12 53 20 M34 20 77 20 72 29M57 22 57 37 52 36 M51 23Q44 32 33 35M32 77 32 43 77 43 77 76 72 76 M48 45 40 53M61 45 69 53 M44 71 44 59 64 59 64 71Z"/>
+      <g id="lettering"><use href="#poke" transform="translate(13 17) rotate(-5 40 42)"/><use href="#poke" transform="translate(101 10) rotate(3 40 42)"/></g>
+      <g id="orange"><use href="#small" transform="translate(194 18) rotate(-6 36 36)" stroke-linecap="round"/><use href="#tang" transform="translate(268 20) rotate(6 40 40)"/></g>
+    </defs>
+    <g stroke="#fffdf2" stroke-width="20"><use href="#lettering"/><use href="#orange"/></g>
+    <use href="#lettering" stroke="#6e391c" stroke-width="6.9"/><use href="#orange" stroke="#ff7719" stroke-width="7.3"/>
+    <path d="M301 14Q298 -6 277 -6Q279 10 301 14ZM304 14Q310 -8 334 0Q325 14 304 14Z" fill="#8ebc4c" stroke="#fffdf2" stroke-width="10" paint-order="stroke"/>
+  </svg></h1>
+  <button id="reset" class="circle" aria-label="复位并清零" title="复位并清零"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M4 5v6h6"/><path d="M4.6 10A9 9 0 1 1 5 17"/></svg></button>
+</header>
+<section id="stage" role="button" tabindex="0" aria-label="戳小橘，可按住揉捏或左右拖动转身">
+  <div id="world">
+    <div id="shadow"></div>
+    <svg id="shine" viewBox="0 0 400 400" aria-hidden="true">
+      <defs><path id="star" d="M0 -21 Q2 -5 16 0 Q3 3 0 21 Q-3 4 -16 0 Q-3 -4 0 -21Z" stroke-width="3.2" stroke-linejoin="round"/></defs>
+      <g fill="#ffcf42" stroke="#efa239">
+        <g transform="translate(49 64) rotate(-12)"><use class="twinkle" href="#star"/></g>
+        <g transform="translate(354 106) scale(.75) rotate(11)"><use class="twinkle" href="#star"/></g>
+        <g transform="translate(349 319) scale(.92) rotate(9)"><use class="twinkle" href="#star"/></g>
+      </g>
+      <g fill="#ffb559"><circle cx="86" cy="47" r="4.3"/><circle cx="324" cy="45" r="5.1"/><circle cx="30" cy="264" r="4.7"/></g>
+      <g transform="translate(62 330) scale(.57) rotate(-8)"><use class="twinkle" href="#star" fill="#ffcc48" stroke="#ed972f"/></g>
+    </svg>
+    <svg id="motion" viewBox="0 0 400 400" aria-hidden="true" fill="none" stroke="#f49b41" stroke-linecap="round" stroke-width="6.4">
+      <path d="M110 54q-19 6-32 19m6-24-11 7M287 52q17 4 33 20m-7-25 12 9"/>
+    </svg>
+    <img id="poster" alt="" src="./poster.webp" fetchpriority="high">
+    <div id="load">小橘准备中…</div>
+    <canvas id="scene" aria-hidden="true"></canvas>
+  </div>
+</section>
+<footer>
+  <div class="guide">
+  <div class="hint">
+    <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M10 15V7.5a2 2 0 0 1 4 0V12l6.3 1.4q2.6.7 2 3.6l-1.6 6H11l-6-7a2 2 0 0 1 3-2.6l2 1.6ZM5 9A7 7 0 0 1 19 8"/></svg>轻戳或长按<i></i>
+    <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M5 10c4-3 18-3 18 2 0 7-20 7-20 1M9 5l-5 5 6 2M17 21l5-5-5-2"/></svg>滑动转身
+  </div>
+  <span id="line" role="status" aria-live="polite" aria-atomic="true" lang="zh-CN"></span>
+  </div>
+  <div class="bar">
+    <div class="meter">已戳<span id="count" role="status">0</span>次</div>
+    <button id="shake"><svg viewBox="0 0 36 36" aria-hidden="true"><g transform="rotate(17 18 18)"><path d="M9 20c0-6 3.8-12 9-12s9 6 9 12a9 9 0 0 1-18 0Z"/><path d="M15 17v1m6-1v1m-6 4q3 3 6 0M6 9q-3 3-3 8M30 25q3-3 3-8"/></g></svg>摇一摇</button>
+  </div>
+</footer>
+<div id="effects" aria-hidden="true"></div>
+</main>
+<!-- In-game reactions: 音枝優日 / 効果音ラボ https://soundeffect-lab.info/sound/voice/line-girl1.html -->
+<script src="./toy.js?v=voice-1" defer></script>
+</body>
+</html>
