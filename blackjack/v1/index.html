@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>21点 · Blackjack</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♠️</text></svg>" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon">♠</span>
+        <div>
+          <h1>21点 · Blackjack</h1>
+          <div class="shoe-info" id="shoeInfo">牌靴剩余: 312 张</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="soundBtn" title="音效开关" aria-label="音效开关">🔊</button>
+        <button class="icon-btn" id="rulesBtn" title="规则与统计" aria-label="规则与统计">?</button>
+      </div>
+    </header>
+
+    <!-- Bankroll & Current Bet Bar -->
+    <section class="status-bar">
+      <div class="stat-pill">
+        <span class="stat-label">可用筹码</span>
+        <span class="stat-val gold" id="balanceDisplay">10,000 元</span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label">本局下注</span>
+        <span class="stat-val" id="betDisplay">0 元</span>
+      </div>
+    </section>
+
+    <!-- Casino Table -->
+    <main class="table">
+      <!-- Dealer Area -->
+      <section class="zone dealer-zone">
+        <div class="zone-header">
+          <span class="zone-title">庄家 Dealer</span>
+          <span class="score-badge" id="dealerScore">-</span>
+        </div>
+        <div class="cards-row" id="dealerCards">
+          <div class="empty-slot">等待发牌</div>
+        </div>
+      </section>
+
+      <!-- Center Banner / Result -->
+      <div class="center-banner" id="banner" aria-live="polite">
+        <span id="bannerText">请先下注，点击「发牌」开始游戏</span>
+      </div>
+
+      <!-- Player Area -->
+      <section class="zone player-zone">
+        <div class="hands-container" id="playerHands">
+          <div class="hand-box active" id="placeholderHand">
+            <div class="zone-header">
+              <span class="zone-title">闲家 Player</span>
+              <span class="score-badge">-</span>
+            </div>
+            <div class="cards-row">
+              <div class="empty-slot">选择下方筹码下注</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Controls -->
+    <footer class="controls">
+      <!-- Betting Controls -->
+      <div class="control-group" id="bettingControls">
+        <div class="chips-row">
+          <button class="chip chip-10" data-val="10">10</button>
+          <button class="chip chip-50" data-val="50">50</button>
+          <button class="chip chip-100" data-val="100">100</button>
+          <button class="chip chip-500" data-val="500">500</button>
+          <button class="chip chip-1000" data-val="1000">1K</button>
+        </div>
+        <div class="action-row">
+          <button class="btn btn-ghost" id="clearBetBtn">清空</button>
+          <button class="btn btn-ghost" id="rebetBtn">重复上局</button>
+          <button class="btn btn-ghost" id="allInBtn">全押</button>
+          <button class="btn btn-primary" id="dealBtn" disabled>发牌</button>
+        </div>
+      </div>
+
+      <!-- Insurance Controls -->
+      <div class="control-group hidden" id="insuranceControls">
+        <div class="insurance-prompt">庄家明牌为 A，是否购买保险？（保费为下注额的一半，庄家21点赔 2:1）</div>
+        <div class="action-row">
+          <button class="btn btn-ghost" id="noInsuranceBtn">不买保险</button>
+          <button class="btn btn-gold" id="buyInsuranceBtn">购买保险</button>
+        </div>
+      </div>
+
+      <!-- Playing Controls -->
+      <div class="control-group hidden" id="playControls">
+        <div class="action-row play-grid">
+          <button class="btn btn-primary" id="hitBtn">要牌 Hit</button>
+          <button class="btn btn-secondary" id="standBtn">停牌 Stand</button>
+          <button class="btn btn-gold" id="doubleBtn">加倍 Double</button>
+          <button class="btn btn-purple" id="splitBtn">分牌 Split</button>
+        </div>
+      </div>
+
+      <!-- Settled Controls -->
+      <div class="control-group hidden" id="settledControls">
+        <div class="action-row">
+          <button class="btn btn-ghost hidden" id="rescueBtn">领取救济金 (+5,000)</button>
+          <button class="btn btn-ghost" id="changeBetBtn">调整下注</button>
+          <button class="btn btn-primary" id="nextRoundBtn">再来一局</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Rules & Stats Modal -->
+  <div class="modal-backdrop hidden" id="rulesModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>规则与战绩</h2>
+        <button class="icon-btn" id="closeModalBtn" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="stats-grid">
+          <div class="mini-stat">
+            <div class="mini-label">总局数</div>
+            <div class="mini-val" id="statGames">0</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-label">胜率</div>
+            <div class="mini-val" id="statWinRate">0%</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-label">BlackJack</div>
+            <div class="mini-val" id="statBJ">0</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-label">最高筹码</div>
+            <div class="mini-val" id="statPeak">10,000</div>
+          </div>
+        </div>
+        <h3>基本规则</h3>
+        <ul>
+          <li>使用 <strong>6 副牌（312 张）</strong>，剩余少于 52 张时自动重新洗牌。</li>
+          <li><strong>牌面点数</strong>：2-10 按面值计算，J/Q/K 计 10 点，A 可计 1 点或 11 点。</li>
+          <li><strong>Blackjack（天胡21点）</strong>：起手两张牌即为 A + 10点牌，赔率 <strong>3:2</strong>（1.5倍净利）。</li>
+          <li><strong>庄家规则</strong>：庄家小于 17 点必须补牌，达到或超过 17 点（含软17）必须停牌。</li>
+          <li><strong>加倍（Double）</strong>：起手两张牌时可加倍下注，仅再补 1 张牌并自动停牌。</li>
+          <li><strong>分牌（Split）</strong>：起手两张牌点数相同时可拆成两手独立游戏（分牌后的 21 点按普通 21 点 1:1 赔付）。</li>
+          <li><strong>保险（Insurance）</strong>：庄家明牌为 A 时，可花费本注一半购买保险；若庄家为 Blackjack，保险赔付 2:1。</li>
+        </ul>
+        <div class="modal-footer-actions">
+          <button class="btn btn-danger-outline" id="resetStatsBtn">重置筹码与战绩</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./game.js"></script>
+</body>
+</html>
