@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#80d8fc">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>群友碰碰瓜 · 合成瓜王</title>
+<link rel="icon" type="image/png" href="./melon.png">
+<link rel="stylesheet" href="./style.css">
+<link rel="preload" as="image" href="./faces.webp">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="star" viewBox="0 0 32 32"><path fill="#ffcc25" stroke="#ad590f" stroke-width="2" d="M14 4q2-4 4 0l3 6 7 1q4 .7 1 4l-5 5 1 7q.4 3-3 1l-6-3-6 3q-3.4 2-3-1l1-7-5-5q-3-3.3 1-4l7-1z"/><path d="m7 14 6-1 3-6" stroke="#fff9ac" stroke-width="2.5"/></symbol>
+<symbol id="cup" viewBox="0 0 32 32"><g stroke="#954712" stroke-width="2.1" fill="#ffbc1b"><path d="M9 7H3q0 11 10 11M23 7h6q0 11-10 11M14 17v7l-5 2v2h14v-2l-5-2v-7z"/><path d="M7 4h18q0 17-9 17T7 4Z" fill="#ffdb38"/></g><path d="M11 8q0 6 2 7" stroke="#fff9cc" stroke-width="3"/></symbol>
+<symbol id="speaker" viewBox="0 0 32 32"><path d="M4 11h5l7-6v22l-7-6H4z" fill="currentColor"/><path d="M21 11q4 5 0 10m4-15q8 10 0 20"/></symbol>
+<symbol id="muted" viewBox="0 0 32 32"><path d="M4 11h5l7-6v22l-7-6H4z" fill="currentColor"/><path d="m21 12 8 8m0-8-8 8"/></symbol>
+<symbol id="how" viewBox="0 0 32 32"><path d="M9 10c0-8 15-8 15 0 0 6-8 5-8 10" stroke-width="4.8"/><circle cx="16" cy="26" r="1.5" fill="currentColor"/></symbol>
+<symbol id="restart" viewBox="0 0 32 32"><path d="M6 12a11 11 0 1 1 1 11M5 5v8h8" stroke-width="4"/></symbol>
+<symbol id="camera" viewBox="0 0 32 32"><path d="M3 12q0-4 4-4h3l2-4h8l2 4h3q4 0 4 4v11q0 4-4 4H7q-4 0-4-4z"/><circle cx="16" cy="17" r="5.5"/></symbol>
+<symbol id="shake" viewBox="0 0 36 36"><g stroke="#8a401d" stroke-width="2.25"><path fill="#ffde69" d="M10 27C7 24 2 19 5 17q1-1 3 0l5 3-6-10c-2-4 2-5 4-2l5 7-4-10c-1-3 3-4 4-1l4 10-1-9c0-3 4-3 4 0l2 12 2-4c1-3 5-1 4 2l-2 9C27 35 16 34 10 27Z"/><path d="M13 26q0-6 7-7"/></g><path d="M2 10 4 14M29 6l3-3M31 10l4-1M6 28l-4-3" stroke-width="2.6" stroke="#fffac6"/></symbol>
+<symbol id="x" viewBox="0 0 32 32"><path d="m8 8 16 16M24 8 8 24" stroke-width="5"/></symbol>
+</defs></svg>
+<div id="viewport">
+<main id="stage" aria-label="群友碰碰瓜游戏">
+ <h1><img src="./title.webp" alt="群友碰碰瓜" draggable="false"></h1>
+ <div id="hud">
+  <section class="panel" id="stats">
+   <div class="now"><span><svg><use href="#star"/></svg>本局得分</span><b id="score">0</b></div>
+   <div class="best"><span><svg><use href="#cup"/></svg>最高</span><b id="best">0</b></div>
+  </section>
+  <section class="panel" id="next"><span>下一位</span><div class="preview"><i></i><canvas width="200" height="200" aria-label="下一位头像"></canvas><i></i></div></section>
+ </div>
+ <section id="board">
+  <canvas id="field" width="840" height="1148" aria-label="在框内左右移动，松手投下；相同头像碰在一起升级" tabindex="0"></canvas>
+  <div id="hint"><svg viewBox="0 0 64 40"><path d="M22 16H3m7-7-7 7 7 7m32-7h19m-7-7 7 7-7 7"/><path d="M25 34 15 23q-2-5 4-4l6 5V6q3-5 6 0v11q2-5 6-1 3-3 6 1 6-3 5 5l-3 12q-1 4-7 4h-7z" fill="white"/></svg><span>左右移动，松手投下</span></div>
+  <div id="warning" hidden></div>
+ </section>
+ <section class="panel" id="pathPanel">
+  <h2>合成路线</h2>
+  <div id="path"></div>
+  <button class="btn sea" id="swap"><svg><use href="#camera"/></svg>换头像</button>
+ </section>
+ <button class="btn red" id="pat"><span><svg><use href="#shake"/></svg>拍一拍</span><div id="meter"></div></button>
+ <button class="round" id="sound" aria-label="关闭音效" title="关闭音效"><svg><use href="#speaker"/></svg></button>
+ <button class="round" id="rules" aria-label="玩法说明" title="玩法说明"><svg><use href="#how"/></svg></button>
+ <button class="round" id="reset" aria-label="重新开始" title="重新开始"><svg><use href="#restart"/></svg></button>
+</main></div>
+<div id="back" hidden><section role="dialog" aria-modal="true" aria-labelledby="heading" id="dialog" class="panel">
+ <button aria-label="关闭" id="close"><svg><use href="#x"/></svg></button>
+ <h2 id="heading"></h2><div id="content"></div>
+</section></div>
+<input type="file" id="pick" hidden accept="image/jpeg,image/png,image/webp,image/gif">
+<div id="toast" role="status" hidden></div>
+<script src="./game.js"></script>
+</body></html>
