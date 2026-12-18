@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#4bc3ff">
+  <title>表情消消乐 · 原图特效版</title>
+  <meta name="description" content="六个表情，25 步！滑动交换，四连清一排，五连全屏同款一起消。">
+  <link rel="icon" href="./f0.webp">
+  <link rel="stylesheet" href="./look.css">
+  <script src="./nova.js" defer></script>
+  <script src="./game.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="star" viewBox="0 0 48 48">
+        <path fill="#ffb414" d="M21 5q3-6 6 0l5.2 10 11 1.7q5 1 1 5.6l-7.9 8 1.7 11q.5 5-5 2.3l-9-4.8-9.8 4.8q-5 2.7-4.4-3l1.8-10.3-8-8q-4-4 1-5.6L16 15Z"/>
+        <path fill="#ffea37" stroke="none" d="M24 5l6.6 12 11.8 1.4-8.7 9.4 1.3 6.4L24 30l-11 6.4 1.2-8.3L5.4 19l12.2-1.7z"/><path d="m23 12-3.7 7.6-6.7 1" stroke="white" fill="none"/>
+      </symbol>
+      <symbol id="crown" viewBox="0 0 48 48">
+        <path fill="#ffcf25" d="M7 36 2 12l12.8 8 9-13.4 9.2 13.5L46 12l-5 24z"/>
+        <path fill="#ffab12" d="M8 34h32v7H8z"/><path d="m24 18 4.6 6.2L24 30l-4.6-5.8Z" stroke-width="2.4" fill="#ff5766"/>
+        <path d="m10 30-1-6" stroke="white"/>
+      </symbol>
+      <symbol id="bulb" viewBox="0 0 48 48">
+        <path fill="#fff8b2" d="M16 33c0-5-7-7-7-15a15 15 0 0 1 30 0c0 8-7 10-7 15Z"/>
+        <path fill="#fff" d="M16 34h16v4q0 4-4 4l-1 3h-6l-2-3q-3 0-3-4Z"/><path stroke-width="3" d="m20 20 4 4 4-4m-4 4v8M18 39h12M2 22l2-1M3 8l2 2M44 8l-2 2m2 11 2 1"/>
+        <path d="M15 17q0-5 5-7" stroke="white"/>
+      </symbol>
+      <symbol id="mix" viewBox="0 0 48 48">
+        <path fill="white" d="M33 7 45 15 33 23v-5c-9.5 0-13 19-24 19H3v-7h6c7 0 12-19 24-19ZM3 11h6q6 0 11 6l-4.5 5q-4-4-7-4H3ZM28 27q3 3 5 3v-5l12 8-12 8v-4q-5 0-10-5Z"/>
+      </symbol>
+      <symbol id="reset" viewBox="0 0 48 48">
+        <path fill="white" d="M7 7l6.2 5.1A18 18 0 1 1 6.8 31l8-1.4a10.2 10.2 0 1 0 4.6-12.3l5.5 5.4L5 24Z"/>
+      </symbol>
+      <symbol id="hand" viewBox="0 0 48 48">
+        <path fill="white" d="M13 30V14a4 4 0 0 1 8 0v10c1-5 7-4 7 0 1-4 7-3 7 1 4-2 7 0 7 4l-2 11-4 5H20L6 32c-3-4 1-8 7-2Z"/>
+        <path stroke-width="4" d="M27 10h16m-6-6 6 6-6 6M5 21q-5-15 11-17"/>
+      </symbol>
+    </defs>
+  </svg>
+  <div id="sky" aria-hidden="true"><div class="rays"></div><div class="dots"></div><div class="clouds"></div></div>
+  <main>
+    <div class="fan left" aria-hidden="true"><div class="bubble"><i></i><i></i><i></i></div><img src="./fan0.webp" alt=""></div>
+    <div class="fan right" aria-hidden="true"><div class="bubble"><b>!!</b></div><img src="./fan1.webp" alt=""></div>
+    <header>
+      <button class="round" id="sound" aria-label="关闭音效" aria-pressed="true">
+        <svg viewBox="0 0 48 48"><path fill="#54dbff" d="M4 17h9L25 7v34L13 31H4Z"/><path class="on" d="M32 16q7 8 0 16m6-22q13 14 0 28"/><path class="off" stroke="#ed3554" d="m32 18 12 12m0-12L32 30"/></svg>
+      </button>
+      <h1><img src="./title.webp" alt="表情消消乐" fetchpriority="high"></h1>
+      <button class="round" id="help" aria-label="玩法说明"><svg viewBox="0 0 48 48"><path d="M13 15a11.3 10 0 1 1 18 8c-5 3-7 3-7 7" stroke-width="7.5"/><circle cx="24" cy="40" r="2.7" fill="currentColor"/></svg></button>
+    </header>
+    <section class="hud" aria-label="计分板">
+      <div><label for="score"><svg><use href="#star"/></svg>得分</label><output id="score">0</output></div>
+      <div class="moves"><label for="steps">剩余步数</label><output id="steps">25</output></div>
+      <div><label for="best"><svg><use href="#crown"/></svg>最高分</label><output id="best">0</output></div>
+    </section>
+    <section class="play" aria-label="三消棋盘">
+      <div id="board" role="grid" aria-label="点选两个相邻表情或滑动交换" tabindex="0"><div id="tiles"></div></div>
+      <div id="effects" aria-hidden="true"></div>
+      <div id="callout" aria-live="polite"></div>
+    </section>
+    <nav aria-label="游戏工具">
+      <button id="hint" class="yellow"><svg><use href="#bulb"/></svg>提示</button>
+      <button id="shuffle" class="green"><svg><use href="#mix"/></svg>洗牌<span id="count">2</span></button>
+      <button id="gallery" class="purple" aria-label="特效图鉴"><svg viewBox="0 0 48 48"><path fill="#fffaa8" d="M19 6 Q21 25 38 26 Q21 28 19 46 Q17 28 2 26 Q18 24 19 6Z"/><path fill="white" d="M37 1 Q38 10 46 11 Q38 12 37 21 Q36 12 28 11 Q36 10 37 1Z"/></svg>特效</button>
+      <button id="restart" class="rose"><svg><use href="#reset"/></svg>重开</button>
+    </nav>
+    <div class="tip" role="status"><svg><use href="#hand"/></svg><span id="tip">滑动交换 · 三连消除 · 四连触发全屏特效</span></div>
+  </main>
+  <div id="shade" hidden>
+    <section id="modal" role="dialog" aria-modal="true" aria-labelledby="caption">
+      <img class="mascot" alt="" src="./f0.webp"><h2 id="caption"></h2>
+      <div id="details"></div>
+      <div class="buttons"><button id="secondary" class="blue"></button><button id="primary" class="yellow"></button></div>
+    </section>
+  </div>
+  <canvas id="nova" hidden aria-hidden="true"></canvas>
+</body>
+</html>
