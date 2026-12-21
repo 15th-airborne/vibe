@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0c213b">
+<meta name="description" content="一片汽水海，所有人同场游。点开即玩，吃掉星星和水果，和朋友比比谁更长！">
+<title>汽水蛇 · 实时联机大乱斗</title>
+<link rel="icon" href="./mint.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<svg style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="cup" viewBox="0 0 24 24"><path d="M6 4H2c0 6 2 9 6 9m10-9h4c0 6-2 9-6 9M12 16v4m-5 1h10"/><path fill="currentColor" d="M6 3h12c0 6.5-1 13-6 13S6 9.5 6 3Z"/></symbol>
+<symbol id="crown" viewBox="0 0 24 24"><path fill="currentColor" d="M2 6l5 4 5-7 5 7 5-4-3 11H5Z"/><path d="M6 21h12"/></symbol>
+<symbol id="ruler" viewBox="0 0 24 24"><path d="M2 16 16 2l6 6L8 22Zm5-5 3 3m0-6 2 2m1-5 3 3M4 14l2 2"/></symbol>
+<symbol id="pen" viewBox="0 0 24 24"><path d="m4 15 13-13 5 5-13 13-6 1zm10-10 5 5"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9c0-4 6-4 6 0 0 2.5-3 2-3 4.5M12 17v.2"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zm13 1 5 5m0-5-5 5"/></symbol>
+<symbol id="audio" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zm13 0q3 3 0 6m3-9q6 6 0 12"/></symbol>
+<symbol id="share" viewBox="0 0 24 24"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 10 7-4m-7 8 7 4"/></symbol>
+<symbol id="power" viewBox="0 0 24 24"><path d="M14 1 3 14h7L8 23 21 9h-8Z" fill="currentColor" stroke-width="1.5"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="cursor" viewBox="0 0 24 24"><path d="M3 3l18 7-7 3-3 8Z"/></symbol>
+<symbol id="drag" viewBox="0 0 24 24"><path d="M7 5H1l3 3m-3-3 3-3m13 3h6l-3 3m3-3-3-3M10 15V6a2 2 0 1 1 4 0v5l5 1q2 .5 1 4l-1 5H9l-5-7c-.8-2 1-3 3-2z"/></symbol>
+</svg>
+<canvas id="field" aria-label="实时联机贪吃蛇竞技场"></canvas>
+<header>
+  <div class="logo"><img src="./mint.svg" alt=""><h1>汽水<span>蛇</span></h1><i></i></div>
+  <button id="status" class="glass" title="查看联机状态"><b></b><span id="online">正在联机…</span></button>
+</header>
+<section id="stats" class="glass"><div><svg><use href="#ruler"/></svg>长度 <strong id="score">18</strong></div><i></i><div><svg><use href="#cup"/></svg>最佳 <strong id="best">18</strong></div></section>
+<aside id="board" class="glass">
+  <button id="collapse" aria-expanded="true"><svg><use href="#crown"/></svg><span id="boardTitle">长度榜</span><svg><use href="#down"/></svg></button>
+  <ol id="rows"></ol>
+</aside>
+<div class="corner">
+  <canvas width="220" height="220" id="map" aria-label="雷达地图"></canvas>
+  <nav>
+    <button id="profile" class="glass" title="修改昵称和颜色"><i></i><span id="myName"></span><svg><use href="#pen"/></svg></button>
+    <div><button id="sound" class="glass circle" aria-label="音效" title="音效"><svg><use href="#audio"/></svg></button>
+    <button id="guide" class="glass circle" aria-label="玩法" title="玩法"><svg><use href="#help"/></svg></button>
+    <button id="invite" class="glass circle" aria-label="复制邀请链接" title="复制邀请链接"><svg><use href="#share"/></svg></button></div>
+  </nav>
+</div>
+<div id="tip" class="glass"><span class="pc"><svg><use href="#cursor"/></svg>移动鼠标转向 <i></i> 按住 <kbd>空格</kbd> 加速</span><span class="touch"><svg><use href="#drag"/></svg>滑动转向 <i></i> 长按 <svg><use href="#power"/></svg> 加速</span></div>
+<button id="boost" aria-label="长按加速"><div><svg><use href="#power"/></svg>加速</div></button>
+<div id="stick" hidden><i></i></div>
+<div id="notice" class="glass" hidden></div>
+<div id="death" class="glass" hidden>
+ <h2 id="reason">撞到啦！</h2><p id="result"></p><button id="again" class="primary">立即复活</button>
+</div>
+<section id="shade" hidden>
+ <article class="glass" role="dialog" aria-modal="true" aria-labelledby="title">
+ <button class="circle" id="closeModal" aria-label="关闭"><svg><use href="#close"/></svg></button>
+ <h2 id="title"></h2>
+ <form id="edit" hidden>
+   <label for="nick">游戏昵称</label><input id="nick" maxlength="8" autocomplete="off" placeholder="最多 8 个字">
+   <label>果冻颜色</label><div id="palette"></div>
+   <small>昵称会在公开房间显示，请勿填写个人信息。</small>
+   <button class="primary" type="submit">保存</button>
+ </form>
+ <div id="helpPage" hidden>
+   <p><b>转向</b>　在空白处滑动，或用鼠标、方向键、WASD 控制。长按闪电、鼠标左键或空格加速，松开自动充能。</p>
+   <p><b>长大</b>　吃彩色泡泡、水果和星星。撞到别人的身体或红色边界就会散成糖果，几秒后自动复活。</p>
+   <p><b>对决</b>　头对头时长蛇获胜，同长时按入场顺序判定。可以穿过自己，出生时的气泡是保护盾。</p>
+   <p><b>同场</b>　所有人共用一个大房间。名字带 AI 的是陪练，不算在线人数。点左上角查看连接。</p>
+   <button class="primary" id="gotIt">继续玩</button>
+ </div>
+ <div id="netPage" hidden>
+  <p id="netInfo"></p><p>把这个网址发给朋友，打开就能加入，无需房间号。切到后台会暂时离场。</p>
+  <small>连接会经免费公开的 MQTT 中继，游戏消息对外可见；请用虚拟昵称，勿填个人信息。线路不通时可本机练习，恢复后自动联机。</small>
+  <button class="primary" id="retry">重新连接</button>
+ </div>
+ </article>
+</section>
+<script src="./soda.js" defer></script>
+</body>
+</html>
